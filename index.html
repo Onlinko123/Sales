@@ -22,7 +22,8 @@ const CONFIG = {
   REPLAY_TEXT: "Replay for 2 months",
   PASS_FEE_TO_BUYER: true,    // true = buyer pays the Paystack fee on top
   WHATSAPP: "2347088866333",
-  CLASS_GROUP_LINK: ""         // optional: WhatsApp group link shown after payment
+  CLASS_GROUP_LINK: "",        // optional: WhatsApp group link shown after payment
+  THANK_YOU_PAGE: "thank-you.html"   // buyers go here after paying (upload thank-you.html next to this file)
 };
 </script>
 <!-- ============================================= -->
@@ -413,15 +414,6 @@ footer{border-top:1px solid var(--line);padding:26px 0;text-align:center;font-si
         <div class="field"><label class="f" for="ph">WhatsApp number</label><div class="phone"><span>🇳🇬 +234</span><input id="ph" type="tel" inputmode="tel" placeholder="0803 000 0000"></div><p class="hint">We send your class link here.</p></div>
       </div>
 
-      <div class="step">
-        <h3>4. How do you want to pay?</h3>
-        <div class="pay-opts" id="payOpts">
-          <label class="sel"><input type="radio" name="pay" value="bank_transfer" checked>Bank transfer<small>From your bank app</small></label>
-          <label><input type="radio" name="pay" value="card">Card<small>Debit or credit</small></label>
-          <label><input type="radio" name="pay" value="ussd">USSD<small>Dial a code</small></label>
-        </div>
-      </div>
-
       <div class="summary" id="summary">
         <div><span id="sLine"></span><span id="sSub"></span></div>
         <div id="feeRow"><span>Payment processing fee (Paystack)</span><span id="sFee"></span></div>
@@ -429,7 +421,7 @@ footer{border-top:1px solid var(--line);padding:26px 0;text-align:center;font-si
       </div>
       <button class="btn" id="payBtn" type="button">Pay now</button>
       <p class="err" id="err"></p>
-      <p class="secure">🔒 Secure payment by Paystack. You'll pay without leaving this page.</p>
+      <p class="secure">🔒 Secure payment by Paystack. Pay by bank transfer, USSD or card without leaving this page.</p>
     </div>
 
     <div class="upgrade">
@@ -562,7 +554,6 @@ function render(){
   $$('#chips button').forEach(b=>b.classList.toggle('on',+b.dataset.q===qty));
 }
 $$('.opt').forEach(o=>o.addEventListener('click',()=>{ $$('.opt').forEach(x=>x.classList.remove('sel')); o.classList.add('sel'); o.querySelector('input').checked=true; plan=o.dataset.plan; render(); }));
-$$('#payOpts label').forEach(l=>l.addEventListener('click',()=>{ $$('#payOpts label').forEach(x=>x.classList.remove('sel')); l.classList.add('sel'); }));
 const setQ=n=>{ qty=Math.max(1,Math.min(100,parseInt(n)||1)); render(); };
 $('#minus').onclick=()=>setQ(qty-1); $('#plus').onclick=()=>setQ(qty+1);
 $('#qty').addEventListener('change',e=>setQ(e.target.value));
@@ -573,14 +564,14 @@ function normPhone(v){ let d=(v||'').replace(/\D/g,''); if(d.startsWith('234')) 
 function showErr(id,msg){ const e=$(id); e.textContent=msg; e.style.display=msg?'block':'none'; }
 function keyOk(){ return !/REPLACE/.test(CONFIG.PAYSTACK_PUBLIC_KEY); }
 
-function pay({email,amount,channels,metadata,onOk,btn}){
+function pay({email,amount,metadata,onOk,btn}){
   if(!keyOk()){ alert('Payment is not set up yet: add your Paystack public key in the CONFIG at the top of the page.'); return; }
   if(typeof PaystackPop==='undefined'){ alert('Payment could not load. Please check your internet connection and refresh.'); return; }
   btn.disabled=true;
   const popup=new PaystackPop();
   popup.newTransaction({
     key:CONFIG.PAYSTACK_PUBLIC_KEY, email, amount:Math.round(amount*100), currency:'NGN',
-    channels, metadata,
+    metadata,
     onSuccess:t=>{ btn.disabled=false; onOk(t); },
     onCancel:()=>{ btn.disabled=false; },
     onError:e=>{ btn.disabled=false; alert('Payment error: '+(e&&e.message||'please try again')); }
@@ -593,18 +584,23 @@ $('#payBtn').onclick=()=>{
   if(!/^\S+@\S+\.\S+$/.test(em)) return showErr('#err','Please enter a valid email address.');
   if(!ph) return showErr('#err','Please enter a valid Nigerian WhatsApp number.');
   showErr('#err','');
-  const sub=price()*qty, total=sub+fee(sub), ch=document.querySelector('input[name=pay]:checked').value;
+  const sub=price()*qty, total=sub+fee(sub);
   track('AddPaymentInfo',{value:total,currency:'NGN'});
-  pay({email:em, amount:total, channels:[ch], btn:$('#payBtn'),
+  pay({email:em, amount:total, btn:$('#payBtn'),
     metadata:{plan:planName(), seats:qty, for_me:$('#forMe').checked, custom_fields:[
       {display_name:'Name',variable_name:'name',value:fn+' '+ln},
       {display_name:'WhatsApp',variable_name:'whatsapp',value:ph},
       {display_name:'Package',variable_name:'package',value:planName()},
       {display_name:'Seats',variable_name:'seats',value:String(qty)}]},
-    onOk:t=>{ track('Purchase',{value:total,currency:'NGN',content_name:planName(),num_items:qty}); success({ref:t.reference,name:fn+' '+ln,ph,em,total}); }
+    onOk:t=>{ const order={ref:t.reference,name:fn+' '+ln,ph,em,total,plan:planName(),seats:qty,forMe:$('#forMe').checked};
+      if(!goThanks(order)){ track('Purchase',{value:total,currency:'NGN',content_name:planName(),num_items:qty}); success(order); } }
   });
 };
 
+// After payment: save the order for the thank-you page and go there. Falls back to the popup if the browser blocks storage.
+function goThanks(order){
+  try{ sessionStorage.setItem('onlinko_order',JSON.stringify(order)); location.href=CONFIG.THANK_YOU_PAGE; return true; }catch(e){ return false; }
+}
 function success(o){
   const others = qty - ($('#forMe').checked?1:0);
   $('#okMsg').textContent=`Thank you, ${o.name.split(' ')[0]}! You paid ₦${naira(o.total)} for ${qty} seat${qty>1?'s':''} (${planName()}). Paystack has emailed your receipt. Tap the button below to send us your details so we can add you to the class.`;
@@ -635,12 +631,13 @@ $('#upPay').onclick=()=>{
   if(!ph) return showErr('#uerr','Please enter a valid Nigerian WhatsApp number.');
   showErr('#uerr','');
   const sub=P3*n, total=sub+fee(sub);
-  pay({email:em, amount:total, channels:['bank_transfer','card','ussd'], btn:$('#upPay'),
+  pay({email:em, amount:total, btn:$('#upPay'),
     metadata:{plan:'Upgrade: Replay + Workbook & Tools', seats:n, custom_fields:[
       {display_name:'Package',variable_name:'package',value:'UPGRADE'},
       {display_name:'WhatsApp',variable_name:'whatsapp',value:ph},
       {display_name:'Seats',variable_name:'seats',value:String(n)}]},
     onOk:t=>{
+      if(goThanks({ref:t.reference,ph,em,total,plan:'Upgrade: Replay + Workbook & Tools',seats:n,upgrade:true})) return;
       track('Purchase',{value:total,currency:'NGN',content_name:'Upgrade'});
       $('#upModal').classList.remove('on');
       const msg=`Hello Onlinko, I upgraded to Replay + Workbook & Tools.\nEmail: ${em}\nWhatsApp: ${ph}\nSeats: ${n}\nPayment ref: ${t.reference}`;
