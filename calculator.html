@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Ad Budget Calculator | Meta Ads 2027 | Onlinko Academy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--p:#4B1D7A;--pd:#2E0F52;--pl:#F4EEFB;--g:#E8B321;--gd:#C8940A;--ink:#1B1427;--mut:#5D5470;--line:#E6DFF0;--ok:#1F7A45;--bad:#B3261E}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Plus Jakarta Sans',system-ui,sans-serif;color:var(--ink);background:linear-gradient(180deg,var(--pl),#fff 50%);line-height:1.5;font-size:16px}
+header{background:var(--p);color:#fff;padding:22px 18px 26px}
+header .in,main{max-width:620px;margin:0 auto}
+.brand{font-weight:800;letter-spacing:.04em;font-size:14px}.brand span{color:var(--g)}
+h1{font-size:26px;line-height:1.15;margin:10px 0 6px}
+header p{opacity:.9;font-size:15px}
+main{padding:18px 16px 50px}
+.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px;margin-bottom:16px;box-shadow:0 10px 30px rgba(75,29,122,.07)}
+h2{font-size:18px;color:var(--p);margin-bottom:4px}
+.sub{font-size:14px;color:var(--mut);margin-bottom:14px}
+.f{margin-bottom:14px}
+.f label{display:block;font-weight:700;font-size:15px;margin-bottom:5px}
+.f small{display:block;color:var(--mut);font-size:13px;margin-top:4px}
+.in-wrap{display:flex;align-items:center;border:2px solid var(--line);border-radius:12px;overflow:hidden;background:#fff}
+.in-wrap:focus-within{border-color:var(--p)}
+.in-wrap span{padding:0 12px;font-weight:800;color:var(--p);background:var(--pl);align-self:stretch;display:flex;align-items:center}
+.in-wrap input{flex:1;border:0;padding:13px 12px;font-size:17px;font-family:inherit;min-width:0;outline:none}
+.res{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.res>div{background:var(--pl);border-radius:12px;padding:12px}
+.res .k{font-size:13px;color:var(--mut);font-weight:600}
+.res .v{font-size:21px;font-weight:800;color:var(--pd)}
+.res .big{grid-column:1/-1;background:var(--p)}
+.res .big .k{color:#E9DDF7}.res .big .v{color:var(--g);font-size:30px}
+.verdict{border-radius:14px;padding:14px 16px;margin-top:14px;font-weight:600}
+.verdict.ok{background:#E9F6EE;color:#155c34;border:2px solid #A9D3B8}
+.verdict.bad{background:#FCEFEE;color:#8a1d17;border:2px solid #EDB8B4}
+.verdict.wait{background:#F6F6F8;color:var(--mut);border:2px solid #DDDDE3}
+.verdict b{display:block;font-size:17px;margin-bottom:3px}
+ul.fix{margin:8px 0 0 18px;font-weight:500}
+.what{width:100%;border-collapse:collapse;font-size:14px;margin-top:6px}
+.what th{text-align:left;background:var(--p);color:#fff;padding:8px;font-size:13px}
+.what td{padding:9px 8px;border-bottom:1px solid var(--line)}
+.what td:last-child{font-weight:800;color:var(--pd);text-align:right;white-space:nowrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;width:100%;background:var(--g);color:var(--pd);font-weight:800;padding:14px;border-radius:12px;border:0;font-size:16px;cursor:pointer;box-shadow:0 5px 0 var(--gd);font-family:inherit;text-decoration:none;margin-top:6px}
+.btn.ghost{background:#fff;border:2px solid var(--line);box-shadow:none;color:var(--p)}
+.note{font-size:13px;color:var(--mut)}
+footer{text-align:center;font-size:13px;color:var(--mut);padding:10px 16px 30px}
+</style>
+</head>
+<body>
+<header><div class="in">
+<div class="brand">ONLINKO <span>ACADEMY</span></div>
+<h1>Ad Budget Calculator</h1>
+<p>Work out your monthly Meta ads budget from your sales target, and check you can afford it. Part of the Meta Ads 2027 class (workbook pages 4–5).</p>
+</div></header>
+
+<main>
+<div class="card">
+<h2>1. Your numbers</h2>
+<p class="sub">Use your real numbers from Ads Manager and your sales records. Don't know one yet? Use the hint and correct it after 2 weeks.</p>
+
+<div class="f"><label for="target">Sales target from ads this month</label><div class="in-wrap"><span>₦</span><input id="target" inputmode="numeric" placeholder="600,000"></div></div>
+<div class="f"><label for="avg">Average amount one customer spends</label><div class="in-wrap"><span>₦</span><input id="avg" inputmode="numeric" placeholder="25,000"></div></div>
+<div class="f"><label for="cost">Your cost to make or deliver one sale</label><div class="in-wrap"><span>₦</span><input id="cost" inputmode="numeric" placeholder="15,000"></div><small>Product, packaging, delivery, staff time. Used to work out your profit per sale.</small></div>
+<div class="f"><label for="close">Close rate: out of 100 people who message, how many buy?</label><div class="in-wrap"><input id="close" inputmode="decimal" placeholder="10"><span>%</span></div><small>Don't know? Start with 10%.</small></div>
+<div class="f"><label for="cpl">Cost per message or lead (from Ads Manager)</label><div class="in-wrap"><span>₦</span><input id="cpl" inputmode="numeric" placeholder="350"></div><small>Never run ads? Leave it empty: we'll show the most you can afford to pay.</small></div>
+<div class="f"><label for="days">Days the ads will run this month</label><div class="in-wrap"><input id="days" inputmode="numeric" value="30"><span>days</span></div></div>
+<button class="btn ghost" type="button" id="example">Fill in the class example (bakery)</button>
+</div>
+
+<div class="card" aria-live="polite">
+<h2>2. Your budget</h2>
+<div class="res">
+<div class="big"><div class="k">Monthly ad budget</div><div class="v" id="rBudget">–</div></div>
+<div><div class="k">Daily ad budget</div><div class="v" id="rDaily">–</div></div>
+<div><div class="k">Sales needed</div><div class="v" id="rSales">–</div></div>
+<div><div class="k">Messages / leads needed</div><div class="v" id="rLeads">–</div></div>
+<div><div class="k">Cost per sale</div><div class="v" id="rCps">–</div></div>
+<div><div class="k">Profit per sale</div><div class="v" id="rProfit">–</div></div>
+<div><div class="k">Most you can pay per message</div><div class="v" id="rMaxCpl">–</div></div>
+</div>
+<div class="verdict wait" id="verdict"><b>Fill in your numbers</b>Your affordability check will show here.</div>
+</div>
+
+<div class="card">
+<h2>3. What if you improve?</h2>
+<p class="sub">Small improvements change your budget a lot. Same sales target, one change at a time:</p>
+<table class="what">
+<tr><th>If you…</th><th style="text-align:right">Monthly budget</th></tr>
+<tr><td>Keep everything the same</td><td id="w0">–</td></tr>
+<tr><td>Improve follow-up: close rate +5 points</td><td id="w1">–</td></tr>
+<tr><td>Better ad: cost per message 20% lower</td><td id="w2">–</td></tr>
+<tr><td>Bundle: average sale 20% higher</td><td id="w3">–</td></tr>
+<tr><td>All three together</td><td id="w4">–</td></tr>
+</table>
+<p class="note" style="margin-top:10px">These are calculations from your own numbers, not promises. Real results depend on your ad, offer and follow-up.</p>
+</div>
+
+<div class="card">
+<h2>Save your result</h2>
+<p class="sub">Copy your numbers into workbook pages 4–5, or send them to yourself on WhatsApp.</p>
+<a class="btn" id="share" target="_blank" rel="noopener">Send my budget to my WhatsApp</a>
+</div>
+</main>
+<footer>© <span id="yr"></span> Onlinko Academy · Meta Ads 2027: Cost, Budget &amp; Strategy</footer>
+
+<script>
+(function(){
+const $=id=>document.getElementById(id);
+const ids=['target','avg','cost','close','cpl','days'];
+const num=v=>{const n=parseFloat(String(v).replace(/[^0-9.]/g,''));return isFinite(n)?n:NaN;};
+const N=n=>'₦'+Math.round(n).toLocaleString('en-NG');
+const I=n=>Math.ceil(n).toLocaleString('en-NG');
+function fmt(el){const raw=el.value.replace(/[^0-9.]/g,''); if(el.id==='close'||el.id==='days'){el.value=raw;return;} if(raw===''){el.value='';return;} const [a,b]=raw.split('.'); el.value=Number(a).toLocaleString('en-NG')+(b!==undefined?'.'+b:'');}
+function budget(t,avg,close,cpl){const sales=Math.ceil(t/avg);const leads=Math.ceil(sales/(close/100));return {sales,leads,budget:leads*cpl};}
+function calc(){
+  const t=num($('target').value),avg=num($('avg').value),cost=num($('cost').value),close=num($('close').value),cpl=num($('cpl').value);
+  let days=num($('days').value); if(!(days>0)) days=30;
+  const set=(id,v)=>$(id).textContent=v;
+  ['rBudget','rDaily','rSales','rLeads','rCps','rProfit','rMaxCpl','w0','w1','w2','w3','w4'].forEach(i=>set(i,'–'));
+  const v=$('verdict');
+  const profit=(avg>0&&cost>=0)?avg-cost:NaN;
+  if(isFinite(profit)) set('rProfit',N(profit));
+  if(isFinite(profit)&&profit>0&&close>0) set('rMaxCpl',N(profit/2*(close/100)));
+  if(!(t>0&&avg>0&&close>0&&close<=100)){v.className='verdict wait';v.innerHTML='<b>Fill in your numbers</b>Sales target, average sale and close rate are needed.';return null;}
+  const sales=Math.ceil(t/avg), leads=Math.ceil(sales/(close/100));
+  set('rSales',I(sales)); set('rLeads',I(leads));
+  if(!(cpl>0)){
+    v.className='verdict wait';
+    v.innerHTML='<b>No cost per message yet?</b>'+(isFinite(profit)&&profit>0?`To stay profitable, aim to pay no more than <b style="display:inline;font-size:inherit">${N(profit/2*(close/100))}</b> per message. Run a small test budget for 7–14 days to find your real cost.`:'Add your cost per sale to see the most you can pay per message. Then run a 7–14 day test to find your real cost.');
+    return {sales,leads};
+  }
+  const b=leads*cpl, cps=b/sales;
+  set('rBudget',N(b)); set('rDaily',N(b/days)); set('rCps',N(cps));
+  const r=[budget(t,avg,close,cpl),budget(t,avg,Math.min(100,close+5),cpl),budget(t,avg,close,cpl*0.8),budget(t,avg*1.2,close,cpl),budget(t,avg*1.2,Math.min(100,close+5),cpl*0.8)];
+  r.forEach((x,i)=>set('w'+i,N(x.budget)));
+  if(!isFinite(profit)){v.className='verdict wait';v.innerHTML='<b>Add your cost per sale</b>to check if this budget is affordable.';}
+  else if(profit<=0){v.className='verdict bad';v.innerHTML='<b>You lose money on every sale</b>Your cost is higher than your price. Fix your price or costs before running ads.';}
+  else if(cps<=profit/2){v.className='verdict ok';v.innerHTML=`<b>✓ Affordable: go ahead</b>Each sale costs about ${N(cps)} in ads, under half your ${N(profit)} profit per sale. You keep about ${N(profit-cps)} per sale after ads.`;}
+  else if(cps<profit){v.className='verdict bad';v.innerHTML=`<b>Tight: you make only ${N(profit-cps)} per sale after ads</b>Try one of these first:<ul class="fix"><li>Improve follow-up to raise your close rate</li><li>Sell a bundle to raise your average sale</li><li>Test new hooks to lower your cost per message</li></ul>`;}
+  else {v.className='verdict bad';v.innerHTML=`<b>✗ Not affordable yet</b>Each sale costs ${N(cps)} in ads, more than your ${N(profit)} profit. You'd lose money. Raise your price or bundle, improve follow-up, or improve your ad before spending this budget.`;}
+  return {sales,leads,b,cps,profit,days};
+}
+function share(){
+  const r=calc(); const g=id=>$(id).textContent;
+  const msg=`My Meta Ads 2027 budget (Onlinko Academy calculator)\nSales target: ₦${$('target').value}\nAverage sale: ₦${$('avg').value}\nClose rate: ${$('close').value}%\nCost per message: ₦${$('cpl').value||'?'}\n\nSales needed: ${g('rSales')}\nMessages needed: ${g('rLeads')}\nMonthly budget: ${g('rBudget')}\nDaily budget: ${g('rDaily')}\nCost per sale: ${g('rCps')}\nProfit per sale: ${g('rProfit')}`;
+  $('share').href='https://wa.me/?text='+encodeURIComponent(msg);
+}
+ids.forEach(id=>{const el=$(id); el.addEventListener('input',()=>{fmt(el);calc();share();}); });
+$('example').onclick=()=>{ const ex={target:'600,000',avg:'25,000',cost:'15,000',close:'12.5',cpl:'350',days:'28'}; ids.forEach(id=>$(id).value=ex[id]); calc(); share(); };
+$('share').addEventListener('click',share);
+$('yr').textContent=new Date().getFullYear();
+calc(); share();
+})();
+</script>
+</body>
+</html>
